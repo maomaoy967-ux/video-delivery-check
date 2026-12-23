@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-delivery-check"
+version = "0.1.0"
+description = "Pre-delivery QC for short videos: decode, spec, EBU R128 loudness, audio-sync offset vs reference mix, black-frame scan and SHA-256 delivery receipt."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+video-delivery-check = "video_delivery_check.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["video_delivery_check*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
